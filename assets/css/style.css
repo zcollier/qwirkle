@@ -1,0 +1,645 @@
+/* Qwirkle Score Tracker - Standalone CSS */
+
+/* CSS Variables for Qwirkle Colors */
+:root {
+    --qwirkle-red: #d83029;
+    --qwirkle-orange: #e67525;
+    --qwirkle-yellow: #dae026;
+    --qwirkle-green: #009458;
+    --qwirkle-blue: #0275be;
+    --qwirkle-purple: #765aa7;
+}
+
+/* Light Mode (default) */
+:root {
+    --bg-primary: #f9fafb;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f3f4f6;
+    --bg-gradient-from: #f3f4f6;
+    --bg-gradient-via: #f9fafb;
+    --bg-gradient-to: #f3f4f6;
+    --text-primary: #111827;
+    --text-secondary: #374151;
+    --text-tertiary: #6b7280;
+    --text-quaternary: #9ca3af;
+    --border-primary: #e5e7eb;
+    --border-secondary: #d1d5db;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --qwirkle-indicator: var(--qwirkle-red);
+}
+
+/* Dark Mode */
+.dark {
+    --bg-primary: #030712;
+    --bg-secondary: #1f2937;
+    --bg-tertiary: #111827;
+    --bg-gradient-from: #030712;
+    --bg-gradient-via: #111827;
+    --bg-gradient-to: #030712;
+    --text-primary: #f9fafb;
+    --text-secondary: #e5e7eb;
+    --text-tertiary: #9ca3af;
+    --text-quaternary: #6b7280;
+    --border-primary: #374151;
+    --border-secondary: #4b5563;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --qwirkle-indicator: var(--qwirkle-yellow);
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button, a, input[type="button"], input[type="submit"] {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+button:focus, a:focus, input:focus {
+    outline: none !important;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(to bottom right, var(--bg-gradient-from), var(--bg-gradient-via), var(--bg-gradient-to));
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+}
+
+.container {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+/* Typography */
+h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.gradient-text {
+    background: linear-gradient(to right, var(--qwirkle-red), var(--qwirkle-orange), var(--qwirkle-yellow), var(--qwirkle-green), var(--qwirkle-blue), var(--qwirkle-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.header-actions {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0.5rem;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-primary);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background: var(--bg-secondary);
+    border-color: var(--border-secondary);
+}
+
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--text-secondary);
+}
+
+/* Buttons */
+.btn {
+    min-height: 48px;
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus {
+    outline: none;
+}
+
+.btn-lg {
+    min-height: 56px;
+    font-size: 1.25rem;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, var(--qwirkle-red), var(--qwirkle-orange), var(--qwirkle-yellow), var(--qwirkle-green), var(--qwirkle-blue), var(--qwirkle-purple));
+    color: white;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 10px 15px -3px var(--shadow), 0 4px 6px -2px var(--shadow);
+}
+
+.btn-secondary {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    border: 2px solid var(--border-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-secondary);
+    border-color: var(--border-secondary);
+}
+
+.btn-gradient-blue {
+    background: linear-gradient(to right, var(--qwirkle-blue), var(--qwirkle-green));
+    color: white;
+}
+
+.btn-gradient-warm {
+    background: linear-gradient(to right, var(--qwirkle-red), var(--qwirkle-orange), var(--qwirkle-yellow));
+    color: white;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Cards */
+.card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    transition: all 0.2s;
+}
+
+.card:hover {
+    background: var(--bg-primary);
+    box-shadow: 0 4px 6px -1px var(--shadow);
+}
+
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Player Card */
+.player-card {
+    border: 2px solid var(--border-primary);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.player-card.active {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.player-circle {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Score Entry */
+.score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.score-btn {
+    min-height: 56px;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-primary);
+    border-radius: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.score-btn:focus {
+    outline: none;
+}
+
+.score-btn:active,
+.score-btn:focus:active {
+    background: var(--text-primary) !important;
+    color: var(--bg-primary) !important;
+    border-color: var(--text-primary) !important;
+}
+
+.score-btn:hover {
+    border-color: var(--qwirkle-blue);
+    transform: scale(1.05);
+}
+
+/* Score History */
+.score-entry {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s;
+}
+
+.score-entry.editable {
+    cursor: pointer;
+}
+
+.score-entry.editable:hover {
+    background: var(--bg-tertiary);
+}
+
+.score-entry-player {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.score-entry-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.score-entry-points {
+    text-align: right;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    max-width: 28rem;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    padding: 0;
+    width: 2rem;
+    height: 2rem;
+}
+
+/* Keypad */
+.keypad-display {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-primary);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 3rem;
+    font-weight: bold;
+    min-height: 80px;
+    margin-bottom: 1rem;
+}
+
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.keypad-btn {
+    min-height: 56px;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-primary);
+    border-radius: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.keypad-btn:hover {
+    background: var(--bg-tertiary);
+}
+
+/* Form Elements */
+input[type="text"],
+input[type="number"],
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-primary);
+    border-radius: 0.5rem;
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--qwirkle-blue);
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--bg-secondary);
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Loading State */
+.loading {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-tertiary);
+}
+
+/* Error State */
+.error {
+    background: rgba(230, 57, 70, 0.1);
+    border: 1px solid rgba(230, 57, 70, 0.5);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    color: #dc2626;
+    margin-bottom: 1rem;
+}
+
+/* Success State */
+.success {
+    background: rgba(6, 167, 125, 0.1);
+    border: 1px solid rgba(6, 167, 125, 0.5);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    color: #059669;
+    margin-bottom: 1rem;
+}
+
+/* Utility Classes */
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.gap-2 {
+    gap: 0.5rem;
+}
+
+.gap-3 {
+    gap: 0.75rem;
+}
+
+.gap-4 {
+    gap: 1rem;
+}
+
+.mb-2 {
+    margin-bottom: 0.5rem;
+}
+
+.mb-4 {
+    margin-bottom: 1rem;
+}
+
+.mb-6 {
+    margin-bottom: 1.5rem;
+}
+
+.mb-8 {
+    margin-bottom: 2rem;
+}
+
+.mt-4 {
+    margin-top: 1rem;
+}
+
+.mt-8 {
+    margin-top: 2rem;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-sm {
+    font-size: 0.875rem;
+}
+
+.text-xs {
+    font-size: 0.75rem;
+}
+
+.font-bold {
+    font-weight: bold;
+}
+
+.font-semibold {
+    font-weight: 600;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Responsive Grid */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+/* Progress Indicators */
+.progress-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.progress-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--border-secondary);
+}
+
+.progress-dot.active {
+    background: var(--qwirkle-blue);
+}
+
+.progress-dot.completed {
+    background: var(--qwirkle-green);
+}
+
+/* Color Circle */
+.color-circle {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 4px 6px -1px var(--shadow);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .container {
+        padding: 1rem 0.75rem;
+    }
+
+    .btn {
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* Color Selection Buttons */
+.color-select-btn {
+    padding: 0.25rem;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    opacity: 0.5;
+}
+
+.color-select-btn:hover {
+    transform: scale(1.1);
+}
+
+.color-select-btn:active {
+    transform: scale(0.95);
+}
+
+/* Print Styles */
+@media print {
+    .theme-toggle,
+    .btn,
+    button {
+        display: none;
+    }
+}
