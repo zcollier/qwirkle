@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Qwirkle Score Tracker</title>
+    <title>Qwirkle Tally</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -15,8 +15,8 @@
                     <span id="theme-icon"></span>
                 </button>
             </div>
-            <h1 class="gradient-text">Qwirkle Score Tracker</h1>
-            <p class="text-sm" style="color: var(--text-tertiary);">Track scores for 2-4 players</p>
+            <h1 class="gradient-text">QwirkleTally.com</h1>
+            <p class="text-sm" style="color: var(--text-tertiary);">Keep track of Qwirkle scores for 2-4 players</p>
         </header>
 
         <!-- New Game Button -->
